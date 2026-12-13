@@ -1,10 +1,39 @@
-# mcp — an MCP server and client in Go, standard library only
+<!-- markframe:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="mcp -- MCP server &amp; client, standard library only."/></picture>
+</p>
+
+<p align="center">
+  <a href="#documentation"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-documentation.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-documentation-light.svg"/><img src="./brand/readme/nav-documentation.svg" alt="Documentation"/></picture></a>&nbsp;
+  <a href="#usage"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-usage.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-usage-light.svg"/><img src="./brand/readme/nav-usage.svg" alt="Usage"/></picture></a>&nbsp;
+  <a href="#transports"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-transports.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-transports-light.svg"/><img src="./brand/readme/nav-transports.svg" alt="Transports"/></picture></a>&nbsp;
+  <a href="#client"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-client.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-client-light.svg"/><img src="./brand/readme/nav-client.svg" alt="Client"/></picture></a>&nbsp;
+  <a href="#security-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-security.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-security-light.svg"/><img src="./brand/readme/nav-security.svg" alt="Security"/></picture></a>&nbsp;
+  <a href="#performance"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-performance.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-performance-light.svg"/><img src="./brand/readme/nav-performance.svg" alt="Performance"/></picture></a>
+</p>
+
+<p align="center">
+  <a href="#client"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-server-client-on-one-core.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-server-client-on-one-core-light.svg"/><img src="./brand/readme/card-server-client-on-one-core.svg" width="48.8%" alt="Server &amp; Client on One Core"/></picture></a>&nbsp;
+  <a href="#security-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-bounded-queues-peer-auth.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-bounded-queues-peer-auth-light.svg"/><img src="./brand/readme/card-bounded-queues-peer-auth.svg" width="48.8%" alt="Bounded Queues &amp; Peer Auth"/></picture></a>
+</p>
+
+---
+<!-- markframe:end -->
 
 No third-party dependencies, no code generation, no reflection tricks. `go.mod`
 has no require block and it stays that way. The package **serves** MCP (stdio,
 unix socket, streamable HTTP) and **consumes** it (the `Client`, over a byte
 stream or HTTP), sharing one `Framer` / JSON-RPC / protocol core across both
 roles — which is what lets one service front another.
+
+<!-- markframe:block:mcp-layers:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/diagram-mcp-layers.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/diagram-mcp-layers-light.svg"/><img src="./brand/readme/diagram-mcp-layers.svg" width="100%" alt="MCP PACKAGE ARCHITECTURE -- TRANSPORTS / SESSION CORE / SURFACE"/></picture>
+</p>
+<!-- markframe:block:mcp-layers:end -->
+
+<details>
+<summary>Package & repository file layout</summary>
 
 ```
 mcp/
@@ -46,7 +75,14 @@ hack/               gate.sh (the commit gate) · fuzz.sh
 build/mcp           cross-compile + package + install the daemon
 ```
 
-## Documentation
+</details>
+
+<!-- markframe:block:sec-docs:start -->
+<a id="documentation"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-docs.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-docs-light.svg"/><img src="./brand/readme/section-sec-docs.svg" width="100%" alt="01 -- Documentation"/></picture>
+</p>
+<!-- markframe:block:sec-docs:end -->
 
 - **Start here** — [docs/introduction.md](docs/introduction.md) · [docs/executive-summary.md](docs/executive-summary.md)
 - **Deep dive** — [docs/architecture.md](docs/architecture.md) (this README is the reference; the docs are the guided tour)
@@ -57,7 +93,12 @@ build/mcp           cross-compile + package + install the daemon
 Module `github.com/netstar-labs/mcp` — the root package `mcp` is the importable
 library; `app/mcpd` is the reference daemon.
 
-## Usage
+<!-- markframe:block:sec-usage:start -->
+<a id="usage"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-usage.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-usage-light.svg"/><img src="./brand/readme/section-sec-usage.svg" width="100%" alt="02 -- Usage"/></picture>
+</p>
+<!-- markframe:block:sec-usage:end -->
 
 ```go
 srv := mcp.New(mcp.Options{Name: "mcpd", Version: "1.0.0"})
@@ -88,7 +129,12 @@ srv.ListenAndServeUnix(ctx, "/run/mcpd/mcpd.sock", mcp.UnixOptions{
 Capabilities are derived from what is actually registered rather than declared
 separately, so the advertisement cannot drift from the implementation.
 
-## Transports
+<!-- markframe:block:sec-transports:start -->
+<a id="transports"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-transports.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-transports-light.svg"/><img src="./brand/readme/section-sec-transports.svg" width="100%" alt="03 -- Transports"/></picture>
+</p>
+<!-- markframe:block:sec-transports:end -->
 
 **stdio** — line-delimited JSON on stdin/stdout, as the MCP stdio transport
 specifies. Nothing else in the process may write to stdout; the default logger
@@ -118,7 +164,12 @@ it to tool handlers as `Session.Identity()`. See [example/http](example/http/mai
 Mount it on one path; set `ReadHeaderTimeout` and `ReadTimeout` (not
 `WriteTimeout`, which would end every stream) on the `http.Server`.
 
-## Client
+<!-- markframe:block:sec-client:start -->
+<a id="client"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-client.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-client-light.svg"/><img src="./brand/readme/section-sec-client.svg" width="100%" alt="04 -- Client"/></picture>
+</p>
+<!-- markframe:block:sec-client:end -->
 
 The package consumes MCP as well as serving it — a consumer (a gateway fanning
 out to a local tool server, a tool composing another) drives an upstream over the
@@ -149,7 +200,12 @@ bearer token in `ClientOptions.Header`, or TLS and a `RoundTripper` in
 `ClientOptions.HTTPClient`. `Close` ends the server's session. A server that no
 longer knows the session ends the client with `ErrSessionExpired`: dial again.
 
-## Security notes
+<!-- markframe:block:sec-security:start -->
+<a id="security-notes"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-security.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-security-light.svg"/><img src="./brand/readme/section-sec-security.svg" width="100%" alt="05 -- Security Notes"/></picture>
+</p>
+<!-- markframe:block:sec-security:end -->
 
 - The socket is created **under a umask**, so it never exists with wider
   permissions than requested, not even between `bind` and `chmod`. The parent
@@ -208,7 +264,12 @@ longer knows the session ends the client with `ErrSessionExpired`: dial again.
 - `ToolAnnotations` are server-supplied hints and are untrusted by
   construction. Nothing in this package treats them as a control.
 
-## Protocol coverage
+<!-- markframe:block:sec-protocol:start -->
+<a id="protocol-coverage"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-protocol.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-protocol-light.svg"/><img src="./brand/readme/section-sec-protocol.svg" width="100%" alt="06 -- Protocol Coverage"/></picture>
+</p>
+<!-- markframe:block:sec-protocol:end -->
 
 Negotiates `2024-11-05`, `2025-03-26`, `2025-06-18`; echoes the client's
 version when supported, otherwise answers with the newest and lets the client
@@ -232,20 +293,38 @@ all supported.
 JSON-RPC batching existed only in `2025-03-26`; `2025-06-18` removed it. Batches
 are accepted when `Options.AcceptBatch` is set and are never emitted.
 
-## Performance
+<!-- markframe:block:sec-perf:start -->
+<a id="performance"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-perf.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-perf-light.svg"/><img src="./brand/readme/section-sec-perf.svg" width="100%" alt="07 -- Performance"/></picture>
+</p>
+<!-- markframe:block:sec-perf:end -->
 
 Measured on the benchmarks in `bench_test.go`; before/after refers to the
 first working version of this package.
 
-| | before | after |
-|---|---|---|
-| `tools/list`, 100 tools, server side | 90.9 µs, 39.5 KB | **884 ns, 956 B** |
-| URI template match (dispatch path) | 375 ns, 5 allocs | **23 ns, 0 allocs** |
-| Frame read | 167 ns, 374 B | **32 ns, 17 B** |
-| `idKey` | 196 ns, 2 allocs | **50 ns, 1 alloc** |
-| Marshal a tool result | 679 ns, 2 allocs | **587 ns, 1 alloc** |
-| Memory per new connection | 148 KB | **24.6 KB** |
-| Tool call, full socket round trip | 24.1 µs, 76 allocs | 23.8 µs, 66 allocs |
+<!-- markframe:block:mcp-perf-table:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/table-mcp-perf-table.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/table-mcp-perf-table-light.svg"/><img src="./brand/readme/table-mcp-perf-table.svg" width="100%" alt="TABLE 1 — BENCHMARK IMPROVEMENTS FROM FIRST WORKING VERSION (BENCH_TEST.GO)"/></picture>
+</p>
+
+<details>
+<summary>Copy as Markdown</summary>
+
+| Operation | Before | After | Impact |
+| :--- | ---: | ---: | ---: |
+| tools/list (100 tools, server) | `90.9 us · 39.5 KB` | `884 ns · 956 B` | 103x faster |
+| URI template match (dispatch) | `375 ns · 5 allocs` | `23 ns · 0 allocs` | 0 allocs |
+| Frame read | `167 ns · 374 B` | `32 ns · 17 B` | 5.2x faster |
+| idKey correlation | `196 ns · 2 allocs` | `50 ns · 1 alloc` | 3.9x faster |
+| Marshal tool result | `679 ns · 2 allocs` | `587 ns · 1 alloc` | 1 alloc |
+| Memory per new connection | `148 KB` | `24.6 KB` | 6.0x smaller |
+| Tool call (full socket RTT) | `24.1 us · 76 allocs` | `23.8 us · 66 allocs` | -10 allocs |
+
+<sub>TABLE 1 — BENCHMARK IMPROVEMENTS FROM FIRST WORKING VERSION (BENCH_TEST.GO)</sub>
+
+</details>
+<!-- markframe:block:mcp-perf-table:end -->
 
 Where the wins come from:
 
@@ -322,7 +401,12 @@ silently loses its answers.
 - **URI template expansion.** Only matching is implemented, for the RFC 6570
   simple (`{var}`) and reserved (`{+var}`) forms MCP servers actually use.
 
-## Tests
+<!-- markframe:block:sec-tests:start -->
+<a id="tests"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-tests.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-tests-light.svg"/><img src="./brand/readme/section-sec-tests.svg" width="100%" alt="08 -- Tests"/></picture>
+</p>
+<!-- markframe:block:sec-tests:end -->
 
 ```
 hack/gate.sh                          # the commit gate: vet (both platforms), -race, staticcheck, deadcode, fuzz, tidy
@@ -380,3 +464,11 @@ large-integer id collisions.
 ## License
 
 Licensed under the Apache License, Version 2.0 — see [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>

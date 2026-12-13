@@ -1,0 +1,197 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "mcp",
+    "eyebrow": "NETSTAR LABS  ·  ZERO-DEP GO MCP",
+    "headline": [
+      "MCP server & client,",
+      "standard library only."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Serve and consume MCP over stdio, Unix sockets, systemd, and HTTP. One shared Framer and JSON-RPC 2.0 core with zero external requires.",
+    "chips": [
+      { "label": "Go 1.25+", "accent": "cyan" },
+      { "label": "0 Requires", "accent": "teal" },
+      { "label": "3 Revisions", "accent": "blue" },
+      { "label": "Apache-2.0", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "SHARED WIRE CORE",
+      "left": { "title": "WIRE", "sub": "stdio/unix/http" },
+      "center": { "title": "SESSION", "sub1": "Framer + RPC", "sub2": "bounded I/O" },
+      "right": { "title": "ROLES", "sub": "srv / cli" },
+      "status": "2024-11-05 · 2025-03-26 · 2025-06-18",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Documentation", "url": "#documentation", "accent": "cyan" },
+    { "label": "Usage", "url": "#usage", "accent": "blue" },
+    { "label": "Transports", "url": "#transports", "accent": "teal" },
+    { "label": "Client", "url": "#client", "accent": "violet" },
+    { "label": "Security", "url": "#security-notes", "accent": "amber" },
+    { "label": "Performance", "url": "#performance", "accent": "cyan" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "DUAL ROLE  ·  WIRE-COMPATIBLE",
+      "title": "Server & Client on One Core",
+      "accent": "cyan",
+      "url": "#client",
+      "lines": "Serve over stdio, AF_UNIX, systemd, or streamable HTTP, and dial upstreams with Dial / DialHTTP on the same Framer.",
+      "footer": "APP/MCPD  ·  DOCS/ARCHITECTURE.MD"
+    },
+    {
+      "eyebrow": "HARDENED  ·  7 FUZZ TARGETS",
+      "title": "Bounded Queues & Peer Auth",
+      "accent": "teal",
+      "url": "#security-notes",
+      "lines": "SO_PEERCRED allow-lists, umask-safe sockets, Origin/Host guards, exact int64 idKey, and mutation-tested limits.",
+      "footer": "HACK/GATE.SH  ·  ~85% COVERAGE"
+    }
+  ],
+  "blocks": {
+    "mcp-layers": {
+      "type": "diagram",
+      "variant": "layers",
+      "title": "MCP PACKAGE ARCHITECTURE",
+      "meta": "ZERO THIRD-PARTY REQUIRES · SHARED FRAMER",
+      "caption": "FIG 1 — ONE WIRE-COMPATIBLE CORE POWERS BOTH MCP SERVERS AND UPSTREAM CLIENTS",
+      "layers": [
+        {
+          "label": "TRANSPORTS",
+          "sub": "Wire & Framing",
+          "accent": "cyan",
+          "items": ["NDJSON + Headers", "AF_UNIX + PEERCRED", "HTTP + SSE Bridge"],
+          "tag": "WIRE"
+        },
+        {
+          "label": "SESSION CORE",
+          "sub": "JSON-RPC 2.0",
+          "accent": "blue",
+          "items": ["Exact int64 idKey", "Bounded Queues", "Inline Notify Order"],
+          "tag": "PROTOCOL"
+        },
+        {
+          "label": "SURFACE",
+          "sub": "Server & Client",
+          "accent": "teal",
+          "items": ["Auto-Cap Registry", "Dial / DialHTTP", "app/mcpd Daemon"],
+          "tag": "ROLES"
+        }
+      ]
+    },
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "01",
+      "eyebrow": "GUIDES & EXAMPLES",
+      "title": "Documentation",
+      "meta": "GITHUB.COM/NETSTAR-LABS/MCP",
+      "accent": "cyan"
+    },
+    "sec-usage": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "usage",
+      "index": "02",
+      "eyebrow": "REGISTRY & MULTI-TRANSPORT",
+      "title": "Usage",
+      "meta": "AUTO-DERIVED CAPABILITIES",
+      "accent": "blue"
+    },
+    "sec-transports": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "transports",
+      "index": "03",
+      "eyebrow": "STDIO · UNIX · SYSTEMD · HTTP",
+      "title": "Transports",
+      "meta": "NDJSON & STREAMABLE HTTP",
+      "accent": "teal"
+    },
+    "sec-client": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "client",
+      "index": "04",
+      "eyebrow": "UPSTREAM CONSUMER",
+      "title": "Client",
+      "meta": "DIAL & DIALHTTP",
+      "accent": "violet"
+    },
+    "sec-security": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "security-notes",
+      "index": "05",
+      "eyebrow": "HARDENING & TRUST BOUNDARIES",
+      "title": "Security Notes",
+      "meta": "SO_PEERCRED · ORIGIN · CAPS",
+      "accent": "amber"
+    },
+    "sec-protocol": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "protocol-coverage",
+      "index": "06",
+      "eyebrow": "NEGOTIATED REVISIONS",
+      "title": "Protocol Coverage",
+      "meta": "2024-11-05 · 2025-03-26 · 2025-06-18",
+      "accent": "blue"
+    },
+    "sec-perf": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "performance",
+      "index": "07",
+      "eyebrow": "BENCH_TEST.GO",
+      "title": "Performance",
+      "meta": "BEFORE VS AFTER TUNING",
+      "accent": "teal"
+    },
+    "mcp-perf-table": {
+      "type": "table",
+      "variant": "booktabs",
+      "caption": "TABLE 1 — BENCHMARK IMPROVEMENTS FROM FIRST WORKING VERSION (BENCH_TEST.GO)",
+      "copy_fallback": true,
+      "columns": [
+        { "label": "Operation", "style": "sans" },
+        { "label": "Before", "align": "right", "style": "dim" },
+        { "label": "After", "align": "right", "style": "mono" },
+        { "label": "Impact", "align": "right", "style": "status" }
+      ],
+      "rows": [
+        ["tools/list (100 tools, server)", "90.9 us · 39.5 KB", "884 ns · 956 B", { "text": "103x faster", "accent": "teal" }],
+        ["URI template match (dispatch)", "375 ns · 5 allocs", "23 ns · 0 allocs", { "text": "0 allocs", "accent": "teal" }],
+        ["Frame read", "167 ns · 374 B", "32 ns · 17 B", { "text": "5.2x faster", "accent": "cyan" }],
+        ["idKey correlation", "196 ns · 2 allocs", "50 ns · 1 alloc", { "text": "3.9x faster", "accent": "cyan" }],
+        ["Marshal tool result", "679 ns · 2 allocs", "587 ns · 1 alloc", { "text": "1 alloc", "accent": "blue" }],
+        ["Memory per new connection", "148 KB", "24.6 KB", { "text": "6.0x smaller", "accent": "teal" }],
+        ["Tool call (full socket RTT)", "24.1 us · 76 allocs", "23.8 us · 66 allocs", { "text": "-10 allocs", "accent": "blue" }]
+      ]
+    },
+    "sec-tests": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "tests",
+      "index": "08",
+      "eyebrow": "GATE & FUZZ HARNESS",
+      "title": "Tests",
+      "meta": "HACK/GATE.SH · 7 FUZZ TARGETS",
+      "accent": "violet"
+    }
+  }
+}
